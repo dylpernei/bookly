@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support Agent Demo - Custom vs MCP</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="demo-container">
+      <!-- Header -->
+      <!-- Header with View Toggle -->
+      <div class="demo-header">
+        <div>
+          <h1>🤖📕📗 Bookly Customer Support Agent Demo 📘📙🤖</h1>
+          <p>Compare Automatic Retrieval vs Intelligent Tool Use</p>
+        </div>
+
+        <!-- View Toggle Buttons -->
+        <div class="view-toggle">
+          <button onclick="showBoth()" id="btnBoth" class="toggle-btn active">
+            Both
+          </button>
+          <button onclick="showCustomOnly()" id="btnCustom" class="toggle-btn">
+            Custom Only
+          </button>
+          <button
+            onclick="showAgenticOnly()"
+            id="btnAgentic"
+            class="toggle-btn"
+          >
+            Agentic Only
+          </button>
+        </div>
+      </div>
+
+      <!-- Chat Containers -->
+      <div class="chat-grid">
+        <!-- Custom Agent -->
+        <div class="agent-container">
+          <div class="agent-header custom-header">
+            <div>
+              <h2>📦 Custom Approach</h2>
+              <p>Pre-fetches all knowledge</p>
+            </div>
+            <button onclick="clearChat('custom')" class="clear-btn">
+              Clear
+            </button>
+          </div>
+
+          <div class="chat-messages" id="customMessages">
+            <div class="message bot-message">
+              <div class="message-content">
+                <strong>Custom Agent:</strong> Hello! I pre-fetch all relevant
+                documents before responding. Ask me anything!
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-bar" id="customStats"></div>
+        </div>
+
+        <!-- MCP Agent -->
+        <div class="agent-container">
+          <div class="agent-header mcp-header">
+            <div>
+              <h2>🔧 MCP Approach</h2>
+              <p>Fetches knowledge dynamically</p>
+            </div>
+            <button onclick="clearChat('mcp')" class="clear-btn">Clear</button>
+          </div>
+
+          <div class="chat-messages" id="mcpMessages">
+            <div class="message bot-message">
+              <div class="message-content">
+                <strong>MCP Agent:</strong> Hello! I search for information only
+                when needed. Ask me anything!
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-bar" id="mcpStats">
+            <span class="stat">Tokens: <strong>0</strong></span>
+            <span class="stat">Tools: <strong>0</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shared Input -->
+      <div class="input-container">
+        <input
+          type="text"
+          id="userInput"
+          placeholder="Type your question (sent to both agents)..."
+          onkeypress="handleKeyPress(event)"
+        />
+        <button onclick="sendMessage()" id="sendBtn">Send to Both</button>
+      </div>
+
+      <!-- Comparison Stats -->
+      <div class="comparison-bar" id="comparisonBar">
+        <div class="comparison-stat">
+          <span class="label">Total Messages:</span>
+          <span id="totalMessages">0</span>
+        </div>
+        <div class="comparison-stat">
+          <span class="label">Token Difference:</span>
+          <span id="tokenDiff">--</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
